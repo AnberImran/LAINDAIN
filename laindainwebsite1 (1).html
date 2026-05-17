@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAIN DAIN — B2B Wholesale Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f7;--white:#fff;--img-bg:#ebebed;
+  --t:#1d1d1f;--t2:#6e6e73;--t3:#aeaeb2;
+  --div:#e5e5ea;--r:16px;
+  --sh:0 1px 10px rgba(0,0,0,.06);
+  --shh:0 6px 28px rgba(0,0,0,.12);
+  --f:'Outfit',sans-serif;
+}
+body{font-family:var(--f);background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;
+  background:rgba(245,245,247,.9);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--div);display:flex;align-items:center;padding:0 28px}
+.n-left,.n-right{display:flex;align-items:center;gap:20px;flex:1}
+.n-right{justify-content:flex-end}
+.burger{cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:3px}
+.burger span{display:block;width:20px;height:1.5px;background:var(--t)}
+.wordmark{position:absolute;left:50%;transform:translateX(-50%);
+  font-size:16px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--t);cursor:pointer;text-decoration:none;white-space:nowrap}
+.nb{cursor:pointer;color:var(--t);opacity:.7;transition:opacity .18s;display:flex;align-items:center}
+.nb:hover{opacity:1}
+.cart-w{position:relative;cursor:pointer;color:var(--t);opacity:.7;transition:opacity .18s;display:flex}
+.cart-w:hover{opacity:1}
+.c-dot{position:absolute;top:-5px;right:-7px;background:#ff3b30;color:#fff;
+  font-size:9px;font-weight:700;min-width:14px;height:14px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;padding:0 2px}
+
+/* ── SIDEBAR ── */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:200;opacity:0;pointer-events:none;transition:opacity .28s}
+.veil.on{opacity:1;pointer-events:all}
+.sidebar{position:fixed;top:0;left:0;width:276px;height:100%;background:var(--white);
+  z-index:201;transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;overflow-y:auto}
+.sidebar.on{transform:translateX(0)}
+.sb-scroll{flex:1;padding:64px 32px 0}
+.sb-head{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:22px}
+.sb-item{display:block;font-size:15px;font-weight:500;color:var(--t);padding:12px 0;
+  border-bottom:1px solid var(--div);cursor:pointer;text-decoration:none;transition:padding-left .16s}
+.sb-item:hover{padding-left:4px}
+.sb-item.on{font-weight:800}
+.sb-seller{display:flex;align-items:center;gap:8px;margin:24px 32px 32px;padding:14px 16px;
+  background:var(--t);color:#fff;border-radius:12px;cursor:pointer;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:opacity .18s}
+.sb-seller:hover{opacity:.85}
+.sb-seller svg{flex-shrink:0}
+
+/* ── SEARCH ── */
+.s-veil{position:fixed;inset:0;background:rgba(245,245,247,.96);backdrop-filter:blur(18px);
+  z-index:600;display:flex;flex-direction:column;align-items:center;padding-top:110px;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.s-veil.on{opacity:1;pointer-events:all}
+.s-box{width:100%;max-width:500px;display:flex;align-items:center;gap:12px;
+  border-bottom:2px solid var(--t);padding-bottom:10px}
+.s-box input{flex:1;border:none;background:none;outline:none;
+  font-family:var(--f);font-size:20px;font-weight:500;color:var(--t)}
+.s-box input::placeholder{color:var(--t3)}
+.s-x{background:none;border:none;font-size:17px;cursor:pointer;color:var(--t2)}
+.s-hits{width:100%;max-width:500px;margin-top:16px}
+.s-hit{display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--div);cursor:pointer;transition:padding-left .14s}
+.s-hit:hover{padding-left:5px}
+.s-ico{font-size:18px;width:24px;text-align:center}
+.s-nm{font-size:13px;font-weight:600}
+.s-sub{font-size:11px;color:var(--t3);margin-top:1px}
+
+/* ── CART DRAWER ── */
+.cv{position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:300;opacity:0;pointer-events:none;transition:opacity .28s}
+.cv.on{opacity:1;pointer-events:all}
+.c-drawer{position:fixed;top:0;right:0;width:350px;height:100%;background:var(--white);
+  z-index:301;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column}
+.c-drawer.on{transform:translateX(0)}
+.cd-h{padding:18px 22px 14px;border-bottom:1px solid var(--div);display:flex;align-items:center;justify-content:space-between}
+.cd-ht{font-size:15px;font-weight:800}
+.cd-x{background:none;border:none;font-size:18px;cursor:pointer;color:var(--t2)}
+.cd-b{flex:1;overflow-y:auto;padding:12px 22px}
+.cd-empty{text-align:center;padding:48px 0;color:var(--t3);font-size:12px;line-height:2.2}
+.cd-empty-i{font-size:28px;margin-bottom:8px}
+.c-item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--div)}
+.ci-img{width:46px;height:46px;border-radius:8px;background:var(--img-bg);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.ci-img img{width:100%;height:100%;object-fit:cover}
+.ci-info{flex:1;min-width:0}
+.ci-n{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.ci-br{font-size:10px;color:var(--t3);margin-top:1px}
+.ci-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.ci-q{font-size:11px;color:var(--t2)}
+.ci-p{font-size:11px;font-weight:700}
+.ci-rm{background:none;border:none;cursor:pointer;font-size:12px;color:var(--t3);padding:2px 4px;transition:color .15s}
+.ci-rm:hover{color:#ff3b30}
+.cd-f{padding:14px 22px 22px;border-top:1px solid var(--div)}
+.cd-tot{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:12px}
+.cd-cta{width:100%;padding:13px;background:var(--t);color:#fff;border:none;border-radius:10px;
+  font-family:var(--f);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .18s}
+.cd-cta:hover{opacity:.85}
+
+/* ── SELLER MODAL ── */
+.sm-veil{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:500;opacity:0;pointer-events:none;transition:opacity .25s}
+.sm-veil.on{opacity:1;pointer-events:all}
+.sm-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%);
+  width:480px;background:var(--white);border-radius:20px;padding:32px;z-index:501;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-height:90vh;overflow-y:auto}
+.sm-box.on{opacity:1;pointer-events:all;transform:translate(-50%,-50%)}
+.sm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sm-title{font-size:18px;font-weight:800}
+.sm-x{background:none;border:none;font-size:20px;cursor:pointer;color:var(--t2)}
+.sm-ty{text-align:center;padding:20px 0}
+.sm-ty .ty-ico{font-size:48px;margin-bottom:12px}
+.sm-ty h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.sm-ty p{font-size:13px;color:var(--t2)}
+
+/* ── FORM ELEMENTS ── */
+.f-row{margin-bottom:14px}
+.f-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:5px;display:block}
+.f-input,.f-sel,.f-ta{width:100%;padding:10px 14px;border:1.5px solid var(--div);border-radius:10px;
+  font-family:var(--f);font-size:13px;color:var(--t);background:var(--white);outline:none;transition:border .18s}
+.f-input:focus,.f-sel:focus,.f-ta:focus{border-color:var(--t)}
+.f-ta{resize:vertical;min-height:70px}
+.f-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-submit{width:100%;padding:14px;background:var(--t);color:#fff;border:none;border-radius:10px;
+  font-family:var(--f);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;margin-top:8px;transition:opacity .18s}
+.f-submit:hover{opacity:.85}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);
+  background:var(--t);color:#fff;padding:9px 20px;border-radius:100px;
+  font-size:11px;font-weight:600;letter-spacing:.04em;z-index:900;white-space:nowrap;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* ── MAIN ── */
+main{padding-top:52px;min-height:100vh}
+.page{display:none}
+.page.on{display:block}
+
+/* ── HERO ── */
+.hero{padding:44px 52px 22px;text-align:center}
+.hero.la{text-align:left}
+.hero h1{font-size:28px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+
+/* ── BACK BTN ── */
+.back{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--t2);
+  cursor:pointer;margin:20px 52px 0;padding:0;background:none;border:none;font-family:var(--f);transition:color .16s}
+.back:hover{color:var(--t)}
+
+/* ── GRID ── */
+.gw{padding:0 36px 52px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* ── TILE (shared brand + product card) ── */
+.tile{background:var(--white);border-radius:var(--r);overflow:hidden;cursor:pointer;
+  box-shadow:var(--sh);transition:transform .2s ease,box-shadow .2s ease;
+  animation:fu .32s ease both}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shh)}
+.tile:nth-child(1){animation-delay:.03s}.tile:nth-child(2){animation-delay:.06s}
+.tile:nth-child(3){animation-delay:.09s}.tile:nth-child(4){animation-delay:.12s}
+.tile:nth-child(5){animation-delay:.15s}.tile:nth-child(6){animation-delay:.18s}
+.tile:nth-child(7){animation-delay:.21s}.tile:nth-child(8){animation-delay:.24s}
+
+/* IMAGE AREA — emoji behind, img on top */
+.ti{position:relative;aspect-ratio:1;overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+.ti-e{font-size:46px;position:relative;z-index:1;transition:opacity .2s}
+.ti img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+
+/* card body */
+.tb{padding:9px 11px 11px}
+.tn{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--t);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts{font-size:10px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpr{font-size:10px;color:var(--t2);margin-top:2px}
+.tmoq{font-size:9px;color:var(--t3);margin-top:1px}
+
+/* load more */
+.lmw{text-align:center;padding:0 0 48px}
+.lm{background:none;border:none;font-family:var(--f);font-size:12px;color:var(--t3);
+  cursor:pointer;letter-spacing:.04em;padding:8px 16px;transition:color .16s}
+.lm:hover{color:var(--t)}
+
+/* ── PRODUCT DETAIL ── */
+.pd-lay{max-width:980px;margin:0 auto;padding:28px 52px 72px;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+  animation:fu .35s ease both}
+.pd-imgw{aspect-ratio:4/5;background:var(--img-bg);border-radius:var(--r);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.pd-imgw img{width:100%;height:100%;object-fit:cover}
+.pd-e{font-size:80px}
+.pd-badge{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:7px}
+.pd-name{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1.2;margin-bottom:7px}
+.pd-price{font-size:18px;font-weight:700;margin-bottom:20px}
+.pd-price sup{font-size:11px;font-weight:400;color:var(--t2);margin-left:3px}
+.pd-lbl{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-top:18px;margin-bottom:6px}
+.pd-desc{font-size:13px;line-height:1.75;color:var(--t2)}
+.pd-moq{font-size:12px;color:var(--t2);margin-top:18px}
+.pd-moq strong{color:var(--t)}
+.stepper{display:flex;align-items:center;margin-top:12px;width:fit-content;background:var(--img-bg);border-radius:10px}
+.s-btn{width:40px;height:40px;background:var(--white);border:none;border-radius:9px;
+  box-shadow:var(--sh);font-size:18px;font-weight:300;cursor:pointer;color:var(--t);
+  display:flex;align-items:center;justify-content:center;transition:background .12s}
+.s-btn:hover{background:var(--div)}
+.s-val{width:50px;text-align:center;font-size:16px;font-weight:700;user-select:none}
+.atc{margin-top:20px;width:100%;padding:14px;background:var(--white);border:2px solid var(--t);
+  border-radius:11px;font-family:var(--f);font-size:11px;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;color:var(--t);transition:all .18s}
+.atc:hover,.atc.added{background:var(--t);color:#fff}
+
+/* ── CHECKOUT PAGE ── */
+.co-lay{max-width:900px;margin:0 auto;padding:32px 52px 72px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
+  animation:fu .35s ease both}
+.co-sec{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:var(--sh)}
+.co-sec h3{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+.co-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--div);font-size:12px}
+.co-item:last-child{border-bottom:none}
+.co-item-n{color:var(--t);font-weight:600;max-width:180px}
+.co-item-d{color:var(--t3);font-size:11px;margin-top:1px}
+.co-item-p{color:var(--t);font-weight:700;font-size:11px;white-space:nowrap}
+.co-subtot{display:flex;justify-content:space-between;font-size:13px;font-weight:800;
+  padding-top:12px;margin-top:4px;border-top:2px solid var(--t)}
+
+/* ── ORDER PLACED PAGE ── */
+.op-wrap{max-width:560px;margin:0 auto;padding:60px 52px;text-align:center;animation:fu .4s ease both}
+.op-check{width:72px;height:72px;background:var(--t);border-radius:50%;display:flex;
+  align-items:center;justify-content:center;margin:0 auto 20px}
+.op-check svg{stroke:#fff}
+.op-h{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.op-num{font-size:12px;color:var(--t3);letter-spacing:.08em;margin-bottom:28px}
+.op-summary{background:var(--white);border-radius:var(--r);padding:20px;box-shadow:var(--sh);text-align:left;margin-bottom:24px}
+.op-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--div);font-size:12px}
+.op-row:last-child{border:none;font-weight:800;font-size:13px;padding-top:10px}
+.op-cs{padding:13px 28px;background:var(--white);border:2px solid var(--t);border-radius:10px;
+  font-family:var(--f);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .18s}
+.op-cs:hover{background:var(--t);color:#fff}
+
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="n-left">
+    <div class="burger" onclick="openSidebar()"><span></span><span></span><span></span></div>
+  </div>
+  <a class="wordmark" onclick="goHome()">LAIN DAIN</a>
+  <div class="n-right">
+    <div class="nb" onclick="openSearch()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </div>
+    <div class="cart-w" onclick="openCart()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="c-dot" id="cDot"></div>
+    </div>
+    <div class="nb">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+  </div>
+</nav>
+
+<div class="veil" id="sbVeil" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sb-scroll">
+    <div class="sb-head">Shop by Category</div>
+    <a class="sb-item on" id="si-all"         onclick="filterCat('all')">All Suppliers</a>
+    <a class="sb-item"    id="si-clothing"    onclick="filterCat('clothing')">Clothing &amp; Apparel</a>
+    <a class="sb-item"    id="si-bags"        onclick="filterCat('bags')">Bags &amp; Luggage</a>
+    <a class="sb-item"    id="si-footwear"    onclick="filterCat('footwear')">Footwear</a>
+    <a class="sb-item"    id="si-agriculture" onclick="filterCat('agriculture')">Agriculture &amp; Fertilizers</a>
+    <a class="sb-item"    id="si-paint"       onclick="filterCat('paint')">Paints &amp; Chemicals</a>
+    <a class="sb-item"    id="si-electronics" onclick="filterCat('electronics')">Home Appliances &amp; Electronics</a>
+    <a class="sb-item"    id="si-bedding"     onclick="filterCat('bedding')">Bedding &amp; Home Textiles</a>
+    <a class="sb-item"    id="si-cosmetics"   onclick="filterCat('cosmetics')">Cosmetics &amp; Personal Care</a>
+    <a class="sb-item"    id="si-tiles"       onclick="filterCat('tiles')">Tiles &amp; Construction</a>
+    <a class="sb-item"    id="si-sanitary"    onclick="filterCat('sanitary')">Sanitary &amp; Bathroom Fittings</a>
+  </div>
+  <div class="sb-seller" onclick="openSellerModal()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Register as a Seller
+  </div>
+</div>
+
+<div class="s-veil" id="sVeil">
+  <div class="s-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#aeaeb2" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="sInput" placeholder="Search brands or products…" oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearch()">
+    <button class="s-x" onclick="closeSearch()">✕</button>
+  </div>
+  <div class="s-hits" id="sHits"></div>
+</div>
+
+<div class="cv" id="cVeil" onclick="closeCart()"></div>
+<div class="c-drawer" id="cDrawer">
+  <div class="cd-h">
+    <div class="cd-ht">Wholesale Cart</div>
+    <button class="cd-x" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cd-b" id="cdBody">
+    <div class="cd-empty"><div class="cd-empty-i">🛒</div>Your cart is empty.<br>Browse suppliers to get started.</div>
+  </div>
+  <div class="cd-f" id="cdFoot" style="display:none">
+    <div class="cd-tot"><span>Subtotal (excl. tax)</span><span id="cdTot">Rs. 0</span></div>
+    <button class="cd-cta" onclick="goCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<div class="sm-veil" id="smVeil" onclick="closeSellerModal()"></div>
+<div class="sm-box" id="smBox">
+  <div class="sm-h">
+    <div class="sm-title">Register as a Seller</div>
+    <button class="sm-x" onclick="closeSellerModal()">✕</button>
+  </div>
+  <div id="smForm">
+    <div class="f-2">
+      <div class="f-row"><label class="f-label">Business Name</label><input class="f-input" placeholder="e.g. Al-Noor Traders"></div>
+      <div class="f-row"><label class="f-label">Business Type</label>
+        <select class="f-sel"><option>Manufacturer</option><option>Distributor</option><option>Importer</option></select>
+      </div>
+    </div>
+    <div class="f-2">
+      <div class="f-row"><label class="f-label">Contact Person</label><input class="f-input" placeholder="Full name"></div>
+      <div class="f-row"><label class="f-label">Phone Number</label><input class="f-input" placeholder="03XX-XXXXXXX"></div>
+    </div>
+    <div class="f-2">
+      <div class="f-row"><label class="f-label">Email</label><input class="f-input" placeholder="you@business.com"></div>
+      <div class="f-row"><label class="f-label">City</label>
+        <select class="f-sel"><option>Lahore</option><option>Karachi</option><option>Faisalabad</option><option>Sialkot</option><option>Rawalpindi</option><option>Multan</option><option>Gujranwala</option><option>Other</option></select>
+      </div>
+    </div>
+    <div class="f-row"><label class="f-label">Industry</label>
+      <select class="f-sel">
+        <option>Clothing &amp; Apparel</option><option>Bags &amp; Luggage</option><option>Footwear</option>
+        <option>Agriculture &amp; Fertilizers</option><option>Paints &amp; Chemicals</option>
+        <option>Home Appliances &amp; Electronics</option><option>Bedding &amp; Home Textiles</option>
+        <option>Cosmetics &amp; Personal Care</option><option>Tiles &amp; Construction</option>
+      </select>
+    </div>
+    <div class="f-row"><label class="f-label">Describe your products</label><textarea class="f-ta" placeholder="Brief description of what you manufacture or distribute…"></textarea></div>
+    <button class="f-submit" onclick="submitSeller()">Submit Application →</button>
+  </div>
+  <div id="smTy" class="sm-ty" style="display:none">
+    <div class="ty-ico">✅</div>
+    <h3>Application Received!</h3>
+    <p>We'll review your details and get back to you within 48 hours.<br>Thank you for choosing LAIN DAIN.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<main>
+  <div class="page on" id="homePage">
+    <div class="hero" id="homeHero"><h1 id="homeTitle">Stock Your Inventory</h1></div>
+    <div class="gw"><div class="g4" id="brandGrid"></div></div>
+    <div class="lmw"><button class="lm" id="lmBtn" onclick="loadMore()">load more ↓</button></div>
+  </div>
+
+  <div class="page" id="brandPage">
+    <button class="back" onclick="goHome()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span id="brandBackLbl">All Suppliers</span>
+    </button>
+    <div class="hero la"><h1 id="brandTitle"></h1></div>
+    <div class="gw"><div class="g4" id="prodGrid"></div></div>
+  </div>
+
+  <div class="page" id="detailPage">
+    <button class="back" onclick="backToB()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span id="pdBackLbl">Back</span>
+    </button>
+    <div class="pd-lay">
+      <div><div class="pd-imgw" id="pdImg"></div></div>
+      <div>
+        <div class="pd-badge" id="pdBadge"></div>
+        <div class="pd-name" id="pdName"></div>
+        <div class="pd-price" id="pdPrice"></div>
+        <div class="pd-lbl">Description</div>
+        <div class="pd-desc" id="pdDesc"></div>
+        <div class="pd-moq">Min. Order: <strong id="pdMOQ"></strong></div>
+        <div class="stepper">
+          <button class="s-btn" onclick="stepQ(-1)">−</button>
+          <div class="s-val" id="sVal">10</div>
+          <button class="s-btn" onclick="stepQ(1)">+</button>
+        </div>
+        <button class="atc" id="atcBtn" onclick="addToCart()">Add to Wholesale Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="checkoutPage">
+    <button class="back" onclick="openCart(); showPage('homePage');">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      Back to Cart
+    </button>
+    <div class="hero la"><h1>Checkout</h1></div>
+    <div class="co-lay">
+      <div class="co-sec">
+        <h3>Order Summary</h3>
+        <div id="coItems"></div>
+        <div class="co-subtot"><span>Total</span><span id="coTotal">Rs. 0</span></div>
+      </div>
+      <div>
+        <div class="co-sec" style="margin-bottom:14px">
+          <h3>Business Details</h3>
+          <div class="f-row"><label class="f-label">Business Name</label><input class="f-input" id="coBiz" placeholder="Your shop / business name"></div>
+          <div class="f-row"><label class="f-label">Contact Person</label><input class="f-input" id="coName" placeholder="Full name"></div>
+          <div class="f-2">
+            <div class="f-row"><label class="f-label">Phone</label><input class="f-input" id="coPhone" placeholder="03XX-XXXXXXX"></div>
+            <div class="f-row"><label class="f-label">City</label><input class="f-input" id="coCity" placeholder="City"></div>
+          </div>
+          <div class="f-row"><label class="f-label">Delivery Address</label><textarea class="f-ta" id="coAddr" placeholder="Street address, area…" style="min-height:58px"></textarea></div>
+        </div>
+        <button class="f-submit" onclick="placeOrder()">Place Order →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="orderPage">
+    <div class="op-wrap">
+      <div class="op-check">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="op-h">Order Placed!</div>
+      <div class="op-num" id="opNum">Order #MKT-000000</div>
+      <div class="op-summary" id="opSummary"></div>
+      <button class="op-cs" onclick="goHome()">Continue Shopping</button>
+    </div>
+  </div>
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// BRANDS DATA (Optimized & Reduced)
+// ═══════════════════════════════════════════════════════════
+// ─── CLOTHING (Already had images in your version) ───
+const BRANDS=[
+{id:'sapphire',cat:'clothing',priority: 99,name:'Sapphire',sub:'Premium Clothing · Lahore',bg:'#edeef0',emoji:'👗', img:'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=600&q=80',
+products:[
+  {id:'sa1',name:'Lawn Unstitched 3-Pc',price:'Rs. 2,800',n:2800,moq:20,unit:'suits',emoji:'👗',img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80',desc:'Digital-print lawn 3-piece (shirt, trouser, dupatta). 110 GSM fine lawn. Summer flagship.'},
+  {id:'sa2',name:'Khaddar Unstitched 3-Pc',price:'Rs. 3,200',n:3200,moq:18,unit:'suits',emoji:'🧥',img:'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=80',desc:'Winter khaddar 230 GSM unstitched 3-piece. Rich earth tones and checks.'},
+  {id:'sa3',name:'Embroidered Chiffon 3-Pc',price:'Rs. 6,500',n:6500,moq:10,unit:'suits',emoji:'✨',img:'https://images.unsplash.com/photo-1550639525-c97d455acf70?auto=format&fit=crop&w=600&q=80',desc:'Luxury embroidered chiffon 3-piece. Heavy thread and sequin work.'},
+  {id:'sa4',name:"Men's Wash & Wear Suit",price:'Rs. 3,800',n:3800,moq:20,unit:'suits',emoji:'👔',img:'https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?auto=format&fit=crop&w=600&q=80',desc:'Polyester-viscose blend wash & wear suit. Wrinkle-resistant. Slim cut.'},
+]},
+
+{id:'khaadi',priority: 1,cat:'clothing',name:'Khaadi',sub:'Hand-Crafted Fashion · Karachi',bg:'#f0ebe4',emoji:'🪡', img:'https://weaves.com/assets/images/Untitled-5.png',
+products:[
+  {id:'kh1',name:'Hand-Woven Cotton Suit',price:'Rs. 4,200',n:4200,moq:12,unit:'suits',emoji:'🪡',img:'https://images.unsplash.com/photo-1571513722275-4b41940f54b4?auto=format&fit=crop&w=600&q=80',desc:'Signature hand-woven Khaadi fabric. 100% cotton, artisan-crafted.'},
+  {id:'kh2',name:'Khaadi Lawn 2-Piece',price:'Rs. 2,800',n:2800,moq:18,unit:'suits',emoji:'👗',img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80',desc:'Vibrant digital-printed lawn 2-piece. Lightweight summer fabric.'},
+  {id:'kh3',name:"Men's Khaadi Kurta",price:'Rs. 2,600',n:2600,moq:20,unit:'pieces',emoji:'👘',img:'https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?auto=format&fit=crop&w=600&q=80',desc:'Signature Khaadi cotton kurta for men. Hand-finished hem and collar.'},
+  {id:'kh4',name:'Casual Cotton Kurta (W)',price:'Rs. 1,900',n:1900,moq:20,unit:'pieces',emoji:'🥻',img:'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=600&q=80',desc:'Ready-to-wear casual women\'s kurta. Cotton, printed or solid.'},
+]},
+
+// ─── BAGS (ADDED IMAGES) ───
+{id:'pasha',cat:'bags',priority: 99,name:'Pasha Leather',sub:'Leather Goods · Sialkot',bg:'#ede8e0',emoji:'👜', img:'https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=600&q=80',
+products:[
+  {id:'pl1',name:'Ladies Leather Handbag',price:'Rs. 3,800',n:3800,moq:15,unit:'pieces',emoji:'👜',img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',desc:'Full-grain cowhide leather handbag. Multiple compartments.'},
+  {id:'pl2',name:"Men's Office Briefcase",price:'Rs. 4,500',n:4500,moq:10,unit:'pieces',emoji:'💼',img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80',desc:'Genuine leather briefcase. Laptop sleeve, document pockets.'},
+  {id:'pl3',name:'Travel Duffel Bag',price:'Rs. 5,500',n:5500,moq:10,unit:'pieces',emoji:'🧳',img:'https://images.unsplash.com/photo-1520639889427-8c87600fe64e?auto=format&fit=crop&w=600&q=80',desc:'Full-grain leather travel duffel. 50L capacity. Padded shoulder strap.'},
+]},
+
+{id:'leatherrep',cat:'bags',priority: 99,name:'Leather Republic',sub:'Fashion Bags · Lahore',bg:'#f0e8e0',emoji:'👛', img:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80',
+products:[
+  {id:'lr1',name:'Tote Bag',price:'Rs. 4,200',n:4200,moq:12,unit:'pieces',emoji:'👜',img:'https://images.unsplash.com/photo-1544816153-12ad5d713312?auto=format&fit=crop&w=600&q=80',desc:'Premium leather tote. Open top, interior zip pocket.'},
+  {id:'lr2',name:'Mini Crossbody',price:'Rs. 2,400',n:2400,moq:18,unit:'pieces',emoji:'👛',img:'https://images.unsplash.com/photo-1566150905458-1bf1fd111c36?auto=format&fit=crop&w=600&q=80',desc:'Mini structured crossbody. 3 compartments. Convertible strap.'},
+  {id:'lr3',name:'Laptop Backpack',price:'Rs. 5,200',n:5200,moq:10,unit:'pieces',emoji:'🎒',img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80',desc:'Full-grain leather laptop backpack. Padded 15" sleeve.'},
+]},
+
+{id:'insignia',cat:'bags',name:'Insignia Pakistan',priority: 8,sub:'Accessories · Lahore',bg:'#e8ecf0',emoji:'💼', img:'https://cdn.prod.website-files.com/6571b0d5f6a21b27d22bf076/682712b5aafece3483147864_Insignia%20Inner%20Image%20.jpg',
+products:[
+  {id:'in1',name:'Quilted Shoulder Bag',price:'Rs. 3,400',n:3400,moq:14,unit:'pieces',emoji:'👜',img:'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=600&q=80',desc:'Signature quilted leather shoulder bag. Gold-tone hardware.'},
+  {id:'in2',name:'Nylon Backpack',price:'Rs. 2,800',n:2800,moq:18,unit:'pieces',emoji:'🎒',img:'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=600&q=80',desc:'Lightweight nylon backpack. 25L, laptop sleeve, USB port.'},
+  {id:'in3',name:'Travel Trolley 20"',price:'Rs. 8,500',n:8500,moq:8,unit:'pieces',emoji:'🧳',img:'https://images.unsplash.com/photo-1565026073747-48a6f3bc5621?auto=format&fit=crop&w=600&q=80',desc:'20" cabin-size trolley bag. ABS shell, 4-spinner wheels.'},
+]},
+
+// ─── FOOTWEAR (ADDED IMAGES) ───
+{id:'servis',cat:'footwear',priority: 99,name:'Servis Industries',sub:'Footwear Manufacturer · Lahore',bg:'#e8eeea',emoji:'👟', img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+products:[
+  {id:'sv1',name:"Men's Leather Oxford",price:'Rs. 3,400',n:3400,moq:24,unit:'pairs',emoji:'👞',img:'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80',desc:'Full-grain leather Oxford. Goodyear-welted construction.'},
+  {id:'sv2',name:"Women's Flat Sandal",price:'Rs. 1,400',n:1400,moq:30,unit:'pairs',emoji:'👡',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',desc:'Leather flat sandal. T-strap and gladiator styles. Summer bestseller.'},
+  {id:'sv3',name:'Sports Running Shoe',price:'Rs. 2,400',n:2400,moq:24,unit:'pairs',emoji:'👟',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',desc:'EVA-cushioned runner. Mesh upper. All-terrain grip.'},
+]},
+
+{id:'bata',cat:'footwear',priority: 7,name:'Bata Pakistan',sub:'Footwear Retailer · Lahore',bg:'#f0e8e8',emoji:'👞', img:'https://media.licdn.com/dms/image/v2/D4D22AQHwz4iy4S3Bxw/feedshare-shrink_800/feedshare-shrink_800/0/1709315278002?e=2147483647&v=beta&t=UBVRG3Iawmt9LIYszqc80vSTyj8QxvJ9S2gws6xk7Xo',
+products:[
+  {id:'bt1',name:"Men's Formal Derby",price:'Rs. 4,800',n:4800,moq:18,unit:'pairs',emoji:'👞',img:'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=600&q=80',desc:'Premium leather derby shoe. Blake-stitched. Leather lining.'},
+  {id:'bt2',name:"Women's Ballet Flat",price:'Rs. 2,400',n:2400,moq:30,unit:'pairs',emoji:'🥿',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',desc:'Leather ballet flat. Cushioned footbed, flexible sole.',desc:'Leather ballet flat. Cushioned footbed, flexible sole.'},
+  {id:'bt3',name:'Kids School Shoe',price:'Rs. 1,600',n:1600,moq:48,unit:'pairs',emoji:'👞',img:'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80',desc:'Leather school shoe. Non-slip rubber sole. Peak demand.'},
+]},
+
+{id:'stylo',cat:'footwear',name:'Stylo Shoes',priority: 99,sub:'Fashion Footwear · Lahore',bg:'#f5f0ec',emoji:'👠', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh9X9aZgiwkl0Fx2tsxBcZ4DwLfYc5s0sR1g&s',
+products:[
+  {id:'st1',name:"Women's Stiletto Heels",price:'Rs. 3,400',n:3400,moq:18,unit:'pairs',emoji:'👠',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',desc:'9cm stiletto heel in patent and suede. Party and formal wear.'},
+  {id:'st2',name:"Men's Penny Loafer",price:'Rs. 4,200',n:4200,moq:16,unit:'pairs',emoji:'👞',img:'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80',desc:'Leather penny loafer. Slip-on convenience. Smart-casual.'},
+  {id:'st3',name:"Women's Block Mule",price:'Rs. 2,400',n:2400,moq:22,unit:'pairs',emoji:'👡',img:'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=600&q=80',desc:'Slip-on block heel mule. Open-toe. Casual and party.'},
+]},
+
+
+// ─── AGRICULTURE (3 Brands, 3 Products each) ───
+{id:'engro',cat:'agriculture',priority: 99,name:'Engro Fertilizers',sub:'Fertilizer Manufacturer · Sindh',bg:'#eaf0ea',emoji:'🌾',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAPJcxtn8VEBsikQ4Ng7piSfXJM9AKbcxVbQ&s',
+products:[
+  {id:'ef1',name:'Engro Urea 50kg Bag',price:'Rs. 3,800',n:3800,moq:100,unit:'bags',emoji:'🌾',desc:'Granular urea 46% N. For wheat, rice, maize, and sugarcane.'},
+  {id:'ef2',name:'Engro DAP 50kg Bag',price:'Rs. 6,500',n:6500,moq:50,unit:'bags',emoji:'🌿',desc:'Di-ammonium phosphate 18-46-0. Root development for all crops.'},
+  {id:'ef3',name:'Zarkhez NPK Blend 50kg',price:'Rs. 4,200',n:4200,moq:50,unit:'bags',emoji:'🌱',desc:'Balanced NPK fertilizer blend. Formulated for Pakistani soil.'},
+]},
+
+{id:'ffc',cat:'agriculture',name:'Fauji Fertilizer',priority: 6,sub:'Fertilizer Manufacturer · Rawalpindi',bg:'#f0f0e8',emoji:'🌿',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo_OHW91WibvgEKcCMAOGPrjsnf3H5Ilbb0g&s',
+products:[
+  {id:'ff1',name:'Sona Urea 50kg Bag',price:'Rs. 3,800',n:3800,moq:100,unit:'bags',emoji:'🌾',desc:'Sona brand granular urea. 46% N. Pakistan\'s most distributed urea.'},
+  {id:'ff2',name:'FFC DAP 50kg',price:'Rs. 6,500',n:6500,moq:50,unit:'bags',emoji:'🌱',desc:'Di-ammonium phosphate. Root and stem development.'},
+  {id:'ff3',name:'Nitrophos 50kg',price:'Rs. 4,800',n:4800,moq:50,unit:'bags',emoji:'🌾',desc:'Nitrophos NP fertilizer 23-23-0. Suitable for all crops.'},
+]},
+
+{id:'fatima',cat:'agriculture',priority: 99,name:'Fatima Fertilizer',sub:'Fertilizer Manufacturer · Lahore',bg:'#eaf0e8',emoji:'🌱',img:'https://mir-s3-cdn-cf.behance.net/projects/404/5b559a171078111.Y3JvcCw3MjIsNTY1LDM0NSwxMTgy.jpg',
+products:[
+  {id:'fm1',name:'Fatima Urea 50kg',price:'Rs. 3,800',n:3800,moq:100,unit:'bags',emoji:'🌾',desc:'Prilled and granular urea. 46% N. Registered for all major crops.'},
+  {id:'fm2',name:'CASP Calcium Sulphate 50kg',price:'Rs. 2,200',n:2200,moq:50,unit:'bags',emoji:'🧪',desc:'Calcium sulphate (gypsum). Improves soil structure.'},
+  {id:'fm3',name:'Fatima SOP 25kg',price:'Rs. 3,400',n:3400,moq:40,unit:'bags',emoji:'🌱',desc:'Sulphate of Potash. Chloride-free, high purity.'},
+]},
+
+
+// ─── PAINTS (3 Brands, 3 Products each) ───
+{id:'berger',cat:'paint',priority: 99,name:'Berger Paints',sub:'Paint Manufacturer · Lahore',bg:'#f5f0e4',emoji:'🎨',
+products:[
+  {id:'bp1',name:'Weathercoat All-Guard 20L',price:'Rs. 8,800',n:8800,moq:10,unit:'drums',emoji:'🪣',desc:'Exterior elastomeric weather coat. 10-year warranty.'},
+  {id:'bp2',name:'Silk Emulsion 4L',price:'Rs. 2,800',n:2800,moq:20,unit:'cans',emoji:'🎨',desc:'Washable interior silk emulsion. Low-VOC, anti-fungal.'},
+  {id:'bp3',name:'Synthetic Enamel 4L',price:'Rs. 2,400',n:2400,moq:18,unit:'cans',emoji:'🖌️',desc:'High-gloss synthetic enamel. Wood and metal surfaces.'},
+]},
+
+{id:'ici',cat:'paint',priority: 99,name:'Dulux (ICI)',sub:'Paint Manufacturer · Karachi',bg:'#f0eee8',emoji:'🖌️',
+products:[
+  {id:'ic1',name:'Dulux Weathershield 20L',price:'Rs. 11,500',n:11500,moq:8,unit:'drums',emoji:'🪣',desc:'20-litre exterior weathershield. Contractor and builder trade pack.'},
+  {id:'ic2',name:'Dulux Velvet Touch 4L',price:'Rs. 3,200',n:3200,moq:18,unit:'cans',emoji:'🎨',desc:'Premium interior matt emulsion. Ultra-smooth velvet texture.'},
+  {id:'ic3',name:'Dulux Wall Putty 20kg',price:'Rs. 1,700',n:1700,moq:18,unit:'bags',emoji:'🧱',desc:'White cement-based wall putty. Fine-grain smooth finish.'},
+]},
+
+{id:'nippon',cat:'paint',priority: 5,name:'Nippon Paint',sub:'Paint Manufacturer · Lahore',bg:'#eef0e8',emoji:'🎨',img:'https://nipponpaint.com.pk/wp-content/uploads/2022/01/left-image.jpg',
+products:[
+  {id:'np1',name:'Weatherbond Exterior 20L',price:'Rs. 10,800',n:10800,moq:8,unit:'drums',emoji:'🪣',desc:'Builder pack. Durable finish with 10-year protection warranty.'},
+  {id:'np2',name:'Momento Interior 4L',price:'Rs. 2,600',n:2600,moq:20,unit:'cans',emoji:'🎨',desc:'Interior acrylic emulsion. Washable, low odour. Matt finish.'},
+  {id:'np3',name:'Q-Oxy Enamel 4L',price:'Rs. 2,200',n:2200,moq:20,unit:'cans',emoji:'🔩',desc:'Quick-dry synthetic enamel. Touch-dry in 2 hours. Wood and metal use.'},
+]},
+
+
+// ─── ELECTRONICS (3 Brands, 3 Products each with Images) ───
+{id:'haier',cat:'electronics',npriority: 99,ame:'Haier Pakistan',sub:'Home Appliances · Lahore',bg:'#e8ecf5',emoji:'❄️', img:'https://images.unsplash.com/photo-1550009158-9f121e102604?auto=format&fit=crop&w=600&q=80',
+products:[
+  {id:'ha1',name:'Split AC 1.5T Inverter',price:'Rs. 1,05,000',n:105000,moq:3,unit:'units',emoji:'❄️',img:'https://images.unsplash.com/photo-1620189507195-68309c04c4d0?auto=format&fit=crop&w=600&q=80',desc:'1.5-ton DC inverter split AC. Wi-Fi smart, turbo cool, R32.'},
+  {id:'ha2',name:'Refrigerator 16 CFT',price:'Rs. 82,000',n:82000,moq:2,unit:'units',emoji:'🧊',img:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80',desc:'16 CFT frost-free. Toughened glass shelves, blue light.'},
+  {id:'ha3',name:'Front-Load Washer 8kg',price:'Rs. 65,000',n:65000,moq:2,unit:'units',emoji:'🫧',img:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80',desc:'8kg front-load. 1400 RPM, 14 programs, EcoTech drum.'},
+]},
+
+{id:'dawlance',priority: 4,cat:'electronics',name:'Dawlance',sub:'Home Appliances · Karachi',bg:'#f0ecf5',emoji:'🌬️', img:'https://www.cuddlynest.com/blog/wp-content/uploads/2022/11/best-electronic-stores-singapore-harvey-norman.jpg',
+products:[
+  {id:'dw1',name:'Inverter AC 1 Ton',price:'Rs. 82,000',n:82000,moq:3,unit:'units',emoji:'❄️',img:'https://images.unsplash.com/photo-1620189507195-68309c04c4d0?auto=format&fit=crop&w=600&q=80',desc:'1-ton inverter split AC. Self-cleaning, turbo cool.'},
+  {id:'dw2',name:'Deep Freezer 15 CFT',price:'Rs. 58,000',n:58000,moq:2,unit:'units',emoji:'🥶',img:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80',desc:'15 CFT chest freezer. Medical and commercial use.'},
+  {id:'dw3',name:'Top-Load Washer 10kg',price:'Rs. 38,000',n:38000,moq:3,unit:'units',emoji:'🫧',img:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80',desc:'10kg semi-auto top-load. Dual wash + spin. Rust-free tub.'},
+]},
+
+{id:'pel',cat:'electronics',priority: 99,name:'PEL',sub:'Electronics · Lahore',bg:'#eef5f0',emoji:'⚡', img:'https://images.unsplash.com/photo-1611078440050-7ee475a8a10b?auto=format&fit=crop&w=600&q=80',
+products:[
+  {id:'pe1',name:'Refrigerator 18 CFT',price:'Rs. 78,000',n:78000,moq:2,unit:'units',emoji:'🧊',img:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80',desc:'18 CFT frost-free. Glass shelves, egg tray, twin cooling.'},
+  {id:'pe2',name:'Smart TV 43" FHD',price:'Rs. 62,000',n:62000,moq:2,unit:'units',emoji:'📺',img:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80',desc:'43" Full HD Android Smart TV. Netflix, YouTube. Dolby Audio.'},
+  {id:'pe3',name:'Water Dispenser',price:'Rs. 16,000',n:16000,moq:5,unit:'units',emoji:'💧',img:'https://images.unsplash.com/photo-1611078440050-7ee475a8a10b?auto=format&fit=crop&w=600&q=80',desc:'Floor-standing hot & cold water dispenser. 3-tap.'},
+]},
+
+
+// ─── BEDDING (3 Brands, 3 Products each) ───
+{id:'chenab',cat:'bedding',priority: 99,name:'Chenab Group',sub:'Home Textiles · Faisalabad',bg:'#f5f0ec',emoji:'🛏️',
+products:[
+  {id:'cg1',name:'Double Bed Sheet Set',price:'Rs. 2,800',n:2800,moq:20,unit:'sets',emoji:'🛏️',desc:'3-piece double bed sheet set. 200 TC cotton.'},
+  {id:'cg2',name:'Double Comforter',price:'Rs. 4,800',n:4800,moq:12,unit:'pieces',emoji:'🌨️',desc:'Microfiber-fill double comforter. 300 GSM.'},
+  {id:'cg3',name:'Mattress Protector',price:'Rs. 1,800',n:1800,moq:22,unit:'pieces',emoji:'🛏️',desc:'Waterproof mattress protector. Terry cotton surface.'},
+]},
+
+{id:'gulahmedhome',priority: 2,cat:'bedding',name:'Gul Ahmed Home',sub:'Home Textiles · Karachi',bg:'#eef0e8',emoji:'🌸',img: 'https://cdn.shopify.com/s/files/1/0706/3253/8159/files/gulahmed_ideas_dolmen_mall_clifton_home_bedding_essentials.jpg?v=1760166068',
+products:[
+  {id:'gh1',name:'Luxury Bed Set Double',price:'Rs. 4,200',n:4200,moq:14,unit:'sets',emoji:'',desc:'Gul Ahmed Ideas 5-piece luxury bed set.',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT18W5KEzYnWcHg0PE2NqJdQB4-tD3XyOXkQg&s'},
+  {id:'gh2',name:'Bath Towel Set (3-pc)',price:'Rs. 1,800',n:1800,moq:20,unit:'sets',emoji:'',desc:'3-piece 100% cotton towel set. 500 GSM.',img:'https://www.gulahmedshop.com/cdn/shop/files/Creampuff-combed-towel-viscose-gulahmed-front.jpg_1_940x.jpg?v=1763478398'},
+  {id:'gh3',name:'Pillow Pair',price:'Rs. 1,200',n:1200,moq:30,unit:'pairs',emoji:'',desc:'Hollow-fibre polyester pillow pair. Medium firm.',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyO6u3cqIpPY6sfufri79MkTthIQeRogW7lQ&s'},
+]},
+
+{id:'nishathome',cat:'bedding',priority: 10,name:'Nishat Home',sub:'Home Textiles · Lahore',bg:'#ece8f0',emoji:'🌷',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSersqRkfFwXbVMF6xobzDVqacesaQ3-Mwf0Q&s',
+products:[
+  {id:'nh1',name:'King Comforter Set',price:'Rs. 7,200',n:7200,moq:8,unit:'sets',emoji:'🌨️',desc:'7-piece king comforter set. Microfiber fill.'},
+  {id:'nh2',name:'Prayer Mat',price:'Rs. 1,200',n:1200,moq:30,unit:'pieces',emoji:'🕌',desc:'Plush velvet prayer mat. Non-slip base. Multiple designs.'},
+  {id:'nh3',name:'Duvet Set King',price:'Rs. 3,600',n:3600,moq:14,unit:'sets',emoji:'🛌',desc:'King duvet cover + 2 pillow shams. 250 TC cotton.'},
+]},
+
+
+// ─── COSMETICS (3 Brands, 3 Products each) ───
+{id:'luscious',cat:'cosmetics',priority: 99,name:'Luscious Cosmetics',sub:'Premium Cosmetics · Lahore',bg:'#f5eef5',emoji:'💄',
+products:[
+  {id:'lc1',name:'Matte Lipstick 6-Pack',price:'Rs. 3,600',n:3600,moq:20,unit:'packs',emoji:'💄',desc:'Highly pigmented matte lipstick set of 6 shades.'},
+  {id:'lc2',name:'Foundation (30ml)',price:'Rs. 1,800',n:1800,moq:24,unit:'pieces',emoji:'🫧',desc:'Full-coverage liquid foundation. 25 shades. SPF 15.'},
+  {id:'lc3',name:'Eye Shadow Palette',price:'Rs. 2,800',n:2800,moq:18,unit:'pieces',emoji:'👁️',desc:'18-shade professional eye shadow palette. Matte and shimmer.'},
+]},
+
+{id:'rivaj',cat:'cosmetics',priority: 8,name:'Rivaj UK',sub:'Cosmetics & Skincare · Lahore',bg:'#f5f0f0',emoji:'🌹',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5LRPzYG0C4xxG3hvTcQtnDjo0rfSmy8PbeA&s',
+products:[
+  {id:'rv1',name:'Kajal & Kohl Eyeliner',price:'Rs. 280',n:280,moq:60,unit:'pieces',emoji:'👁️',desc:'Smudge-proof kajal. Intense black. 12-hour wear.'},
+  {id:'rv2',name:'Face Wash 150ml',price:'Rs. 420',n:420,moq:40,unit:'pieces',emoji:'🫧',desc:'Moisturising face wash. pH-balanced. Glycerin-enriched.'},
+  {id:'rv3',name:'CC Cream SPF 30',price:'Rs. 1,200',n:1200,moq:28,unit:'pieces',emoji:'🫧',desc:'CC cream with sun protection. Even skin tone.'},
+]},
+
+{id:'colorstudio',cat:'cosmetics',priority: 99,name:'ColorStudio',sub:'Cosmetics · Lahore',bg:'#f0ecf5',emoji:'🎨',
+products:[
+  {id:'cs1',name:'HD Matte Lipstick Set',price:'Rs. 2,400',n:2400,moq:22,unit:'sets',emoji:'💄',desc:'HD finish matte lipstick. 6-shade retail set.'},
+  {id:'cs2',name:'Compact Powder',price:'Rs. 680',n:680,moq:40,unit:'pieces',emoji:'🌸',desc:'Pressed compact powder. Natural matte finish.'},
+  {id:'cs3',name:'Nail Art Gel Set',price:'Rs. 2,800',n:2800,moq:16,unit:'sets',emoji:'💅',desc:'UV gel nail polish set. 6 colours + base + top coat.'},
+]},
+
+
+// ─── TILES & CONSTRUCTION (3 Brands, 3 Products each) ───
+{id:'mastertiles',cat:'tiles',priority: 9,name:'Master Tiles',sub:'Ceramic Tiles · Lahore',bg:'#f0f0ec',emoji:'🏗️',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVLCZX9m_wflGbJcHCvrQdsi-TuWC2_1GnBg&s',
+products:[
+  {id:'mt1',name:'Porcelain Floor Tile',price:'Rs. 2,800/box',n:2800,moq:20,unit:'boxes',emoji:'⬜',desc:'Polished porcelain floor tile. 60×60cm.'},
+  {id:'mt2',name:'Ceramic Wall Tile',price:'Rs. 1,400/box',n:1400,moq:30,unit:'boxes',emoji:'🧱',desc:'Glossy ceramic wall tile. 30×45cm. Bathroom and kitchen.'},
+  {id:'mt3',name:'Wood-Effect Tile',price:'Rs. 3,200/box',n:3200,moq:16,unit:'boxes',emoji:'🪵',desc:'Porcelain wood-plank tile. 20×120cm. Realistic oak finish.'},
+]},
+{
+  id: 'luckycement',  priority: 3,   cat: 'tiles',   name: 'Lucky Cement',   sub: 'OPC & Sulphate Resistant · Karachi',   bg: '#f4f4f4',img:'https://profit.pakistantoday.com.pk/wp-content/uploads/2022/12/9-9-696x388-1.jpg', 
+  emoji: '🏗️',
+  products: [
+    {id: 'lc1', name: 'Lucky OPC 50kg', price: 'Rs. 1,520/bag', n: 1520, moq: 100, unit: 'bags', emoji: '🐘', desc: 'Ordinary Portland Cement for all types of construction.'},
+    {id: 'lc2', name: 'Lucky SRC 50kg', price: 'Rs. 1,580/bag', n: 1580, moq: 100, unit: 'bags', emoji: '🛡️', desc: 'Sulphate Resistant Cement for foundations and damp areas.'},
+    {id: 'lc3', name: 'Lucky Star Cement', price: 'Rs. 1,490/bag', n: 1490, moq: 100, unit: 'bags', emoji: '⭐', desc: 'Premium quality cement for high-strength structures.'},
+  ]
+},
+{id:'shabbirtiles',cat:'tiles',priority: 99,name:'Shabbir Tiles',sub:'Ceramic Tiles · Karachi',bg:'#eeeef0',emoji:'🧱',
+products:[
+  {id:'sht1',name:'Digital Print Tile',price:'Rs. 3,600/box',n:3600,moq:16,unit:'boxes',emoji:'🎨',desc:'HD digital-print ceramic tile. 60×60cm.'},
+  {id:'sht2',name:'Swimming Pool Tile',price:'Rs. 3,200/box',n:3200,moq:16,unit:'boxes',emoji:'🏊',desc:'Waterproof vitrified pool tile. 20×20cm.'},
+  {id:'sht3',name:'Tile Grout 5kg',price:'Rs. 480',n:480,moq:60,unit:'bags',emoji:'🧰',desc:'Cementitious tile grout. Sanded and unsanded options.'},
+]},
+
+{id:'mughalsteel',cat:'tiles',priority: 99,name:'Mughal Steel',sub:'Steel Manufacturer · Lahore',bg:'#e8eaee',emoji:'⚙️',
+products:[
+  {id:'ms1',name:'TMT Rebar 12mm',price:'Rs. 2,58,000',n:258000,moq:1,unit:'tons',emoji:'⚙️',desc:'12mm TMT rebar. Ductile, earthquake-resistant.'},
+  {id:'ms2',name:'GI Pipe 2"',price:'Rs. 1,800',n:1800,moq:50,unit:'lengths',emoji:'🔧',desc:'Galvanised iron pipe 2" dia, 6m length.'},
+  {id:'ms3',name:'GI Corrugated Sheet',price:'Rs. 1,600',n:1600,moq:30,unit:'sheets',emoji:'🏚️',desc:'Galvanised corrugated roofing sheet. 26 gauge.'},
+]}
+
+];
+
+// ════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════
+let activeCat   = 'all';
+let visibleN    = 12;
+let prevBrand   = null;   // brand we came from when entering product detail
+let curBrand    = null;   // currently open brand
+let curProd     = null;   // currently open product
+let curQty      = 1;
+let cart        = [];
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+renderBrandGrid();
+
+// ════════════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════════════
+/*function renderBrandGrid(){
+  const filtered = activeCat === 'all'
+    ? BRANDS
+    : BRANDS.filter(b => b.cat === activeCat);
+  const shown = filtered.slice(0, visibleN);
+
+  document.getElementById('lmBtn').style.display =
+    shown.length < filtered.length ? 'inline-block' : 'none';
+
+  document.getElementById('brandGrid').innerHTML = shown.map(b => tileHTML(
+    b.id, b.name, b.sub, b.img, b.bg, b.emoji || null, false,
+    `openBrand('${b.id}')`
+  )).join('');
+}
+*/
+function renderBrandGrid() {
+  // Step 1: Filter by category
+  let filtered = activeCat === 'all'
+    ? BRANDS
+    : BRANDS.filter(b => b.cat === activeCat);
+
+  // Step 2: Sort by priority (Lowest number first)
+  // We use (b.priority || 99) so that brands without a priority 
+  // setting automatically go to the end of the list.
+  filtered.sort((a, b) => (a.priority || 99) - (b.priority || 99));
+
+  // Step 3: Slice the top items (your chosen 12)
+  const shown = filtered.slice(0, visibleN);
+
+  // Update button visibility
+  document.getElementById('lmBtn').style.display =
+    shown.length < filtered.length ? 'inline-block' : 'none';
+
+  // Render to HTML
+  document.getElementById('brandGrid').innerHTML = shown.map(b => tileHTML(
+    b.id, b.name, b.sub, b.img, b.bg, b.emoji || null, false,
+    `openBrand('${b.id}')`
+  )).join('');
+}
+
+function tileHTML(id, name, sub, imgSrc, bg, emoji, showPrice, onclick, price, moq, unit){
+  const hasRealImage = imgSrc && imgSrc !== 'YOUR_LOGO_URL_HERE' && imgSrc !== 'YOUR_PRODUCT_URL_HERE';
+  const imgPart = hasRealImage ? `<img src="${imgSrc}" onerror="this.style.display='none'" alt="${name}">` : '';
+  const emojiFallback = emoji ? `<div class="ti-e">${emoji}</div>` : `<div class="ti-e">📦</div>`;
+  const pricePart = showPrice ? `<div class="tpr">${price} / ${unit}</div><div class="tmoq">Min. ${moq} ${unit}</div>` : '';
+  
+  return `<div class="tile" onclick="${onclick}">
+    <div class="ti" style="background:${bg || '#ebebed'}">
+      ${imgPart}${emojiFallback}
+    </div>
+    <div class="tb">
+      <div class="tn">${name}</div>
+      ${sub ? `<div class="ts">${sub}</div>` : ''}
+      ${pricePart}
+    </div>
+  </div>`;
+}
+
+function openBrand(brandId){
+  curBrand = BRANDS.find(b => b.id === brandId);
+  if(!curBrand) return;
+
+  document.getElementById('brandTitle').textContent = curBrand.name;
+
+  const catMap = {all:'All Suppliers',clothing:'Clothing',health:'Health & Pharma', footwear:'Footwear',fabrics:'Fabrics & Textiles',fmcg:'FMCG & Grocery',electronics:'Electronics'};
+  document.getElementById('brandBackLbl').textContent = catMap[activeCat] || 'All Suppliers';
+
+  document.getElementById('prodGrid').innerHTML = curBrand.products.map(p => tileHTML(
+    p.id, p.name, null, p.img, curBrand.bg, p.emoji || null, true,
+    `openProduct('${curBrand.id}','${p.id}')`, p.price, p.moq, p.unit
+  )).join('');
+
+  showPage('brandPage');
+}
+
+function openProduct(brandId, productId){
+  const brand = BRANDS.find(b => b.id === brandId);
+  const prod  = brand.products.find(p => p.id === productId);
+  curBrand = brand;
+  curProd  = prod;
+  curQty   = prod.moq;
+
+  const box = document.getElementById('pdImg');
+  const hasRealImage = prod.img && prod.img !== 'YOUR_LOGO_URL_HERE' && prod.img !== 'YOUR_PRODUCT_URL_HERE';
+  
+  if(hasRealImage){
+    box.innerHTML = `<img src="${prod.img}" onerror="this.style.display='none'" alt="${prod.name}"><div class="pd-e" style="position:absolute;z-index:1;opacity:0.3">${prod.emoji || '📦'}</div>`;
+  } else {
+    box.innerHTML = `<div class="pd-e">${prod.emoji || '📦'}</div>`;
+  }
+
+  document.getElementById('pdBadge').textContent   = brand.name.toUpperCase();
+  document.getElementById('pdName').textContent    = prod.name;
+  document.getElementById('pdPrice').innerHTML     = `${prod.price} <sup>per ${prod.unit}</sup>`;
+  document.getElementById('pdDesc').textContent    = prod.desc;
+  document.getElementById('pdMOQ').textContent     = `${prod.moq} ${prod.unit}`;
+  document.getElementById('sVal').textContent      = prod.moq; 
+  document.getElementById('pdBackLbl').textContent = brand.name; 
+
+  const btn = document.getElementById('atcBtn');
+  btn.textContent = 'Add to Wholesale Cart';
+  btn.classList.remove('added');
+
+  showPage('detailPage');
+}
+
+// ════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════
+function goHome(){
+  activeCat = 'all';
+  visibleN  = 10;
+  document.getElementById('homeTitle').textContent = 'Stock Your Inventory';
+  document.getElementById('homeHero').classList.remove('left-align');
+  updateSidebarActive('all');
+  renderBrandGrid();
+  showPage('homePage');
+}
+
+function filterCat(cat){
+  activeCat = cat;
+  visibleN  = 10;
+  const labels = {
+    all:'Stock Your Inventory',
+    clothing:'Clothing & Apparel',
+    health:'Health & Pharma',
+    footwear:'Footwear',
+    fabrics:'Fabrics & Textiles',
+    fmcg:'FMCG & Grocery',
+    electronics:'Electronics'
+  };
+  const hero = document.getElementById('homeHero');
+  document.getElementById('homeTitle').textContent = labels[cat] || cat;
+  hero.classList.toggle('left-align', cat !== 'all');
+  updateSidebarActive(cat);
+  renderBrandGrid();
+  closeSidebar();
+  showPage('homePage');
+}
+
+function loadMore(){
+  visibleN += 5;
+  renderBrandGrid();
+}
+
+function updateSidebarActive(cat){
+  document.querySelectorAll('.sb-item').forEach(el => el.classList.remove('on'));
+  const el = document.getElementById('si-' + cat);
+  if(el) el.classList.add('on');
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ════════════════════════════════════════════════
+// STEPPER + CART
+// ════════════════════════════════════════════════
+function addToCart(){
+  if(!curProd || !curBrand) return;
+  const existing = cart.find(c => c.pid === curProd.id);
+  if(existing){
+    existing.qty += curQty;
+  } else {
+    cart.push({
+      pid:   curProd.id,
+      bid:   curBrand.id,
+      name:  curProd.name,
+      brand: curBrand.name,
+      emoji: curProd.emoji || '📦',
+      img:   curProd.img,
+      num:   curProd.n,
+      price: curProd.price,
+      unit:  curProd.unit,
+      qty:   curQty,
+    });
+  }
+  const btn = document.getElementById('atcBtn');
+  btn.textContent = '✓ Added to Cart';
+  btn.classList.add('added');
+  renderCart();
+  toast(`${curQty} × ${curProd.name} added`);
+}
+
+function removeCartItem(pid){
+  cart = cart.filter(c => c.pid !== pid);
+  renderCart();
+}
+
+function renderCart(){
+  const dot = document.getElementById('cDot');
+  dot.style.display = cart.length ? 'flex' : 'none';
+  dot.textContent = cart.length;
+
+  const body = document.getElementById('cdBody');
+  const foot = document.getElementById('cdFoot');
+
+  if(!cart.length){
+    body.innerHTML = `<div class="cd-empty"><div class="cd-empty-i">🛒</div>Your cart is empty.<br>Browse suppliers and add items.</div>`;
+    foot.style.display = 'none';
+    return;
+  }
+
+  foot.style.display = 'block';
+  body.innerHTML = cart.map(c => {
+    const hasRealImage = c.img && c.img !== 'YOUR_LOGO_URL_HERE' && c.img !== 'YOUR_PRODUCT_URL_HERE';
+    const imgPart = hasRealImage
+      ? `<img src="${c.img}" onerror="this.style.display='none'" alt=""><span>${c.emoji}</span>`
+      : `<span>${c.emoji}</span>`;
+    return `<div class="c-item">
+      <div class="ci-img">${imgPart}</div>
+      <div class="ci-info">
+        <div class="ci-n">${c.name}</div>
+        <div class="ci-br">${c.brand}</div>
+        <div class="ci-row">
+          <span class="ci-q">${c.qty} ${c.unit}</span>
+          <span class="ci-p">Rs. ${(c.num * c.qty).toLocaleString()}</span>
+          <button class="ci-rm" onclick="removeCartItem('${c.pid}')">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const total = cart.reduce((a,c) => a + c.num * c.qty, 0);
+  document.getElementById('cdTot').textContent = `Rs. ${total.toLocaleString()}`;
+}
+
+// ════════════════════════════════════════════════
+// SEARCH
+// ════════════════════════════════════════════════
+function openSearch(){
+  document.getElementById('sVeil').classList.add('on');
+  setTimeout(() => document.getElementById('sInput').focus(), 80);
+}
+function closeSearch(){
+  document.getElementById('sVeil').classList.remove('on');
+  document.getElementById('sInput').value = '';
+  document.getElementById('sHits').innerHTML = '';
+}
+
+function doSearch(q){
+  const hits = document.getElementById('sHits');
+  if(!q.trim()){ hits.innerHTML = ''; return; }
+  const results = [];
+  BRANDS.forEach(b => {
+    if(b.name.toLowerCase().includes(q.toLowerCase()))
+      results.push({name:b.name, sub:b.sub, icon:b.emoji||'🏭', fn:`closeSearch();openBrand('${b.id}')`});
+    b.products.forEach(p => {
+      if(p.name.toLowerCase().includes(q.toLowerCase()))
+        results.push({name:p.name, sub:b.name, icon:p.emoji||'📦', fn:`closeSearch();openProduct('${b.id}','${p.id}')`});
+    });
+  });
+  hits.innerHTML = results.slice(0,8).map(r => `
+    <div class="s-hit" onclick="${r.fn}">
+      <div class="s-ico">${r.icon}</div>
+      <div><div class="s-nm">${r.name}</div><div class="s-sub">${r.sub}</div></div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 2800);
+}
+
+// ════════════════════════════════════════════════
+// UI BINDINGS & CHECKOUT
+// ════════════════════════════════════════════════
+function stepQ(d){
+  const moq = curProd ? curProd.moq : 1;
+  curQty = Math.max(moq, curQty + d);
+  document.getElementById('sVal').textContent = curQty;
+}
+
+function backToB(){
+  if(curBrand) openBrand(curBrand.id);
+  else goHome();
+}
+
+function openSidebar(){
+  document.getElementById('sidebar').classList.add('on');
+  document.getElementById('sbVeil').classList.add('on');
+}
+
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('on');
+  document.getElementById('sbVeil').classList.remove('on');
+}
+
+function openCart(){
+  document.getElementById('cDrawer').classList.add('on');
+  document.getElementById('cVeil').classList.add('on');
+  renderCart();
+}
+
+function closeCart(){
+  document.getElementById('cDrawer').classList.remove('on');
+  document.getElementById('cVeil').classList.remove('on');
+}
+
+function openSellerModal(){
+  document.getElementById('smBox').classList.add('on');
+  document.getElementById('smVeil').classList.add('on');
+  document.getElementById('smForm').style.display = 'block';
+  document.getElementById('smTy').style.display = 'none';
+  closeSidebar();
+}
+
+function closeSellerModal(){
+  document.getElementById('smBox').classList.remove('on');
+  document.getElementById('smVeil').classList.remove('on');
+}
+
+function submitSeller(){
+  document.getElementById('smForm').style.display = 'none';
+  document.getElementById('smTy').style.display = 'block';
+}
+
+function goCheckout(){
+  if(!cart.length) return;
+  closeCart();
+  showPage('checkoutPage');
+  
+  const ci = document.getElementById('coItems');
+  ci.innerHTML = cart.map(c => `
+    <div class="co-item">
+      <div class="co-item-n">${c.name} <div class="co-item-d">${c.qty} ${c.unit}</div></div>
+      <div class="co-item-p">Rs. ${(c.num*c.qty).toLocaleString()}</div>
+    </div>
+  `).join('');
+  
+  const total = cart.reduce((a,c) => a + c.num * c.qty, 0);
+  document.getElementById('coTotal').textContent = `Rs. ${total.toLocaleString()}`;
+}
+
+function placeOrder(){
+  if(!cart.length) return;
+  showPage('orderPage');
+  
+  const orderNum = 'MKT-' + Math.floor(100000 + Math.random() * 900000);
+  document.getElementById('opNum').textContent = `Order #${orderNum}`;
+  
+  const total = cart.reduce((a,c) => a + c.num * c.qty, 0);
+  document.getElementById('opSummary').innerHTML = `
+    <div class="op-row"><span>Items (${cart.length})</span><span>Rs. ${total.toLocaleString()}</span></div>
+    <div class="op-row"><span>Total</span><span>Rs. ${total.toLocaleString()}</span></div>
+  `;
+  
+  cart = []; // Empty cart after checkout
+  renderCart(); // Reset the drawer UI
+}
+</script>
+</body>
+</html>
